@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ip-masq-agent
+  namespace: kube-system
+data:
+  config: |
+    nonMasqueradeCIDRs:
+      - 199.36.153.8/30  # Private Google Access Range (private.googleapis.com)
+      - 199.36.153.4/30  # Restricted Private Google Access Range (restricted.googleapis.com)
+    masqLinkLocal: false
+    resyncInterval: 60s
+
